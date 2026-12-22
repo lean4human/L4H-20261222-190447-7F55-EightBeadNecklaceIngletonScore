@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty auxiliary alphabets cannot satisfy the positive marginal equations. Arbitrary finite alphabets and boundary distributions with zero masses remain covered. The source discusses a numerical upper bound for other necklace sizes separately.",
+      "clause": "source-claim",
+      "conclusion": "The greatest lower bound of the attainable Ingleton values is the natural logarithm of four fifths. This is exactly Conjecture 4 on page 28, also stated in the opening paragraph on page 25.",
+      "definitions": "The marginal of a,b is the eight-edge cycle law of Section 3. Every joint mass is nonnegative and the marginal equations imply its total is one. IsGLB is the exact meaning of the infimum in Section 2.4. The entropy maps implement equation (2).",
+      "dependencies": "The exact submitted target was independently compiled with Lean 4.35.0, trust zero and warnings as errors, at pinned Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The publication Lean bytes and both assigned digests match.",
+      "hypotheses": "Section 2 page 3 explicitly imposes finite sets and finite support. Every such finite alphabet can be enumerated by Fin of its cardinality, preserving probabilities and each entropy. The marginal condition forces both auxiliary alphabets to be nonempty.",
+      "nonvacuity": "The family witness from Section 8.3 lies in the quantified set and gives the natural logarithm of four fifths, independently checked using the exact rational entropy coefficients. Constant auxiliary variables also give valid extensions. The general lower bound over all extensions remains an open conjecture.",
+      "quantifiers": "All finite alphabets for c and d are quantified by arbitrary natural sizes m and m prime, and all joint extensions on those alphabets are included in the set defining the greatest lower bound.",
+      "scope_and_credit": "The named authors Laszlo Csirmaz and Elod P. Csirmaz match the original title page. The source roles, exact fixed PDF URL, English and Chinese title and source strings and the respective proof passages were independently checked. Section 2.4 page 9 defines the score, Section 3 gives its distribution and Section 8.3 states the conjecture. The reference to Dougherty, Freiling and Zeger arXiv 1104.3602 is background, and its title and three authors match reference 16.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5040c1e96ece89b7187fbf9e51f970314a5a2db5df01079b6c1aef835483cbc7",
+  "repository": "lean4human/L4H-20261222-190447-7F55-EightBeadNecklaceIngletonScore",
+  "reviewer_operation": "site-review-byc6COWD5iTTNB9a5GsKJGuwxvFnXCSqYGVSCeZajME",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All finite alphabets for c and d are quantified by arbitrary natural sizes m and m prime, and all joint extensions on those alphabets are included in the set defining the greatest lower bound. The marginal of a,b is the eight-edge cycle law of Section 3. Every joint mass is nonnegative and the marginal equations imply its total is one. IsGLB is the exact meaning of the infimum in Section 2.4. The entropy maps implement equation (2). Section 2 page 3 explicitly imposes finite sets and finite support. Every such finite alphabet can be enumerated by Fin of its cardinality, preserving probabilities and each entropy. The marginal condition forces both auxiliary alphabets to be nonempty. The greatest lower bound of the attainable Ingleton values is the natural logarithm of four fifths. This is exactly Conjecture 4 on page 28, also stated in the opening paragraph on page 25. Empty auxiliary alphabets cannot satisfy the positive marginal equations. Arbitrary finite alphabets and boundary distributions with zero masses remain covered. The source discusses a numerical upper bound for other necklace sizes separately. The family witness from Section 8.3 lies in the quantified set and gives the natural logarithm of four fifths, independently checked using the exact rational entropy coefficients. Constant auxiliary variables also give valid extensions. The general lower bound over all extensions remains an open conjecture. The exact submitted target was independently compiled with Lean 4.35.0, trust zero and warnings as errors, at pinned Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The publication Lean bytes and both assigned digests match. The named authors Laszlo Csirmaz and Elod P. Csirmaz match the original title page. The source roles, exact fixed PDF URL, English and Chinese title and source strings and the respective proof passages were independently checked. Section 2.4 page 9 defines the score, Section 3 gives its distribution and Section 8.3 states the conjecture. The reference to Dougherty, Freiling and Zeger arXiv 1104.3602 is background, and its title and three authors match reference 16.",
+  "source_digest": "5075f40346bb22d2d43b873faf743edf77144d8da259d25e3511530a1ef3d9be",
+  "target_id": "proposition"
+}
