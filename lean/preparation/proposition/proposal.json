@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "we conjecture that the value log(4/5) obtained below is the Ingleton score of the n = 4 necklace distribution",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  IsGLB {v : ℝ | ∃ (m m' : ℕ) (p : Fin 4 × Fin 4 × Fin m × Fin m' → ℝ),\n      IsExtensionOf (necklaceLaw 4) p ∧ v = ingletonValue p} (Real.log (4 / 5))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de36da70b97f0cd62aa3a255d11be58b9b6818d5",
+  "reading": {
+    "en": {
+      "contribution": "Lean statement that the logarithm of four fifths is the greatest lower bound of the Ingleton values of all joint laws of the necklace pair on eight beads with two auxiliary coordinates of arbitrary finite ranges, the laws being nonnegative with the necklace law as marginal on the first two coordinates.",
+      "credit": "Laszlo Csirmaz and Elod P. Csirmaz pose the conjecture in the selected edition after computations of several thousand CPU hours found no lower Ingleton value. Their auxiliary family of Section 8.1 attains the value, so the open part is the lower bound over all auxiliary variables. The edition declines to conjecture the score of longer necklaces, citing the four-atom conjecture of Randall Dougherty, Christopher Freiling and Kenneth Zeger, which was later refuted, and the erratic behavior of the family at the end of Section 8.",
+      "motivation": "A proof would determine exactly the Ingleton score of the necklace on eight beads, the pair studied numerically throughout the edition, and would show that the auxiliary family of Section 8.1 is optimal for it. A counterexample, a joint law with a lower Ingleton value, would show that the extensive computations missed better auxiliary variables.",
+      "statement": "Let $(a,b)$ have the $4$-necklace distribution, that is $a,b\\in\\{0,1,2,3\\}$ with $\\Pr(a,b)=\\frac18$ if $b\\equiv a$ or $b\\equiv a+1\\pmod 4$ and $\\Pr(a,b)=0$ otherwise. Then the infimum of $\\square(abcd)=-I(a,b)+I(a,b\\mid c)+I(a,b\\mid d)+I(c,d)$ over all random variables $c$ and $d$ with finitely many values that are jointly distributed with $(a,b)$ equals $\\log\\frac45$.",
+      "title": "Ingleton score of the necklace distribution on eight beads"
+    },
+    "zh": {
+      "contribution": "Lean 陈述五分之四的对数是以下全部联合分布的 Ingleton 值的最大下界：八珠项链的一对变量与两个取值范围为任意有限集合的辅助坐标的联合分布，要求非负且在前两个坐标上的边缘分布为项链分布。",
+      "credit": "Laszlo Csirmaz 与 Elod P. Csirmaz 在耗时数千 CPU 小时的计算未找到更低的 Ingleton 值之后，在所选版本中提出这一猜想。他们在第 8.1 节给出的辅助变量族取到该值，因此尚未解决的是对所有辅助变量的下界。该版本援引 Randall Dougherty、Christopher Freiling 与 Kenneth Zeger 提出且后来被否定的四原子猜想，以及第 8 节末尾该族的不规则表现，没有对更长的项链提出猜想。",
+      "motivation": "证明将精确确定八珠项链分布的 Ingleton 得分，即该版本通篇数值研究的这一对变量，并表明第 8.1 节的辅助变量族对它是最优的。反例，即 Ingleton 值更低的联合分布，将表明大量计算遗漏了更好的辅助变量。",
+      "statement": "设 $(a,b)$ 服从 $4$-项链分布，即 $a,b\\in\\{0,1,2,3\\}$，当 $b\\equiv a$ 或 $b\\equiv a+1\\pmod 4$ 时 $\\Pr(a,b)=\\frac18$，否则 $\\Pr(a,b)=0$。则对所有与 $(a,b)$ 联合分布且只取有限多个值的随机变量 $c$ 与 $d$，$\\square(abcd)=-I(a,b)+I(a,b\\mid c)+I(a,b\\mid d)+I(c,d)$ 的下确界等于 $\\log\\frac45$。",
+      "title": "八珠项链分布的 Ingleton 得分"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-190447-7F55-EightBeadNecklaceIngletonScore",
+  "review_scope": {
+    "boundary_cases": "Constant auxiliary coordinates give the logarithm of two, auxiliary coordinates equal to the two primary coordinates give zero, and the family of Section 8.1 reaches the logarithm of four fifths. Every value is at least minus the mutual information of the pair, which is minus the logarithm of two, as noted after formula (2), so the set is bounded below and its greatest lower bound exists.",
+    "correspondence": {
+      "conclusion": "The logarithm of four fifths is the greatest lower bound of the Ingleton values of all these joint laws.",
+      "correspondence": "The set in the target collects the Ingleton values of all joint laws of the necklace pair with auxiliary coordinates ranging over finite types of any sizes. These are the attainable Ingleton values of Section 2.4, since every pair of finite-valued auxiliary variables jointly distributed with the pair has such a joint law, and the Ingleton value depends only on that law. The greatest lower bound of the set is its infimum, so the target says that the Ingleton score equals the logarithm of four fifths. The value is in natural logarithm units, the convention of Section 2; in bits the conjecture reads with the base two logarithm, which is the same statement after scaling.",
+      "definitions": "entropyOfMap gives the Shannon entropy in natural logarithm units of the image of a law under a map, summing negMulLog over the masses of the fibres. mutualInfoOf and condMutualInfoOf express mutual information and conditional mutual information through these entropies, and ingletonValue is the Ingleton expression (2) for the four coordinates of a law on a product of four finite types. necklaceLaw with size four gives mass one eighth to each pair of residues modulo four whose second entry equals the first or its successor. IsExtensionOf says that a law on quadruples is nonnegative and has a given law as its marginal on the first two coordinates.",
+      "hypotheses": "The primary pair has the necklace law on eight beads, and the auxiliary coordinates range over finite types of arbitrary sizes, with joint laws that are nonnegative and have the necklace law as marginal on the first two coordinates.",
+      "reviewer": "site-review-byc6COWD5iTTNB9a5GsKJGuwxvFnXCSqYGVSCeZajME",
+      "scope": "The necklace distribution on eight beads only, as in Conjecture 4; the edition makes no conjecture for longer necklaces.",
+      "source_statement": "Page 25, Section 8, opening paragraph, third sentence, conjecture that this value is the Ingleton score of the necklace on eight beads, stated as Conjecture 4 on page 28: we conjecture that the value log(4/5) obtained below is the Ingleton score of the n = 4 necklace distribution"
+    },
+    "dependencies": "Mathlib with file-scope definitions entropyOfMap, mutualInfoOf, condMutualInfoOf, ingletonValue, necklaceLaw and IsExtensionOf, written out in the target file.",
+    "domains": "The auxiliary coordinates range over finite types of every size, and the joint laws are arbitrary nonnegative real functions whose marginal on the first two coordinates is the necklace law.",
+    "nonvacuity": "The set of values is nonempty and bounded below, and the target for Section 8.3 shows that the logarithm of four fifths belongs to it, so the conjecture is equivalent to the lower bound by the logarithm of four fifths for every joint law. That bound is strictly stronger than the elementary bound by minus the logarithm of two and is not known to hold.",
+    "preparer": "site-publication-de36da70b97f0cd62aa3a255d11be58b9b6818d5",
+    "reviewer": "site-review-byc6COWD5iTTNB9a5GsKJGuwxvFnXCSqYGVSCeZajME",
+    "source_sha256": "5075f40346bb22d2d43b873faf743edf77144d8da259d25e3511530a1ef3d9be",
+    "target_digest": "d944f13881d7d991fe348d1c8f676b886e0bb79371094042a24ad8a558144dce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Laszlo Csirmaz",
+      "Elod P. Csirmaz"
+    ],
+    "locator": "Page 25, Section 8, opening paragraph, third sentence, conjecture that this value is the Ingleton score of the necklace on eight beads, stated as Conjecture 4 on page 28",
+    "path": "README.md",
+    "prior_credit": "Laszlo Csirmaz and Elod P. Csirmaz pose the conjecture in the selected edition after computations of several thousand CPU hours found no lower Ingleton value. Their auxiliary family of Section 8.1 attains the value, so the open part is the lower bound over all auxiliary variables. The edition declines to conjecture the score of longer necklaces, citing the four-atom conjecture of Randall Dougherty, Christopher Freiling and Kenneth Zeger, which was later refuted, and the erratic behavior of the family at the end of Section 8.",
+    "revision": "de36da70b97f0cd62aa3a255d11be58b9b6818d5",
+    "sha256": "5075f40346bb22d2d43b873faf743edf77144d8da259d25e3511530a1ef3d9be"
+  },
+  "source_digest": "5075f40346bb22d2d43b873faf743edf77144d8da259d25e3511530a1ef3d9be",
+  "sources": {
+    "README.md": {
+      "sha256": "5075f40346bb22d2d43b873faf743edf77144d8da259d25e3511530a1ef3d9be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Shannon entropy in nats of the image of a finite mass function `p` on `Ω` under a map `f`:\nthe sum over the values `y` of `negMulLog` of the total mass of the fibre of `y`, so that\n`negMulLog 0 = 0` as in the convention of Section 2 of the edition. -/\nnoncomputable def entropyOfMap {Ω β : Type} [Fintype Ω] [Fintype β] [DecidableEq β]\n    (p : Ω → ℝ) (f : Ω → β) : ℝ :=\n  ∑ y : β, Real.negMulLog (∑ ω ∈ Finset.univ.filter (fun ω => f ω = y), p ω)\n\n/-- The `n`-necklace law of Section 3 and Section 8 of the edition: the pair `(a, b)` takes values\nin `Fin n`, with mass `1 / (2 n)` when `b = a` or `b = a + 1` modulo `n`, and mass zero otherwise. -/\nnoncomputable def necklaceLaw (n : ℕ) (x : Fin n × Fin n) : ℝ :=\n  if x.2.val = x.1.val ∨ x.2.val = (x.1.val + 1) % n then 1 / (2 * (n : ℝ)) else 0\n\n/-- Mutual information `I(f, g) = H(f) + H(g) - H(f g)` in nats under the mass function `p`. -/\nnoncomputable def mutualInfoOf {Ω β γ : Type} [Fintype Ω] [Fintype β] [DecidableEq β]\n    [Fintype γ] [DecidableEq γ] (p : Ω → ℝ) (f : Ω → β) (g : Ω → γ) : ℝ :=\n  entropyOfMap p f + entropyOfMap p g - entropyOfMap p (fun ω => (f ω, g ω))\n\n/-- Conditional mutual information `I(f, g | h) = H(f h) + H(g h) - H(f g h) - H(h)` in nats. -/\nnoncomputable def condMutualInfoOf {Ω β γ δ : Type} [Fintype Ω] [Fintype β] [DecidableEq β]\n    [Fintype γ] [DecidableEq γ] [Fintype δ] [DecidableEq δ]\n    (p : Ω → ℝ) (f : Ω → β) (g : Ω → γ) (h : Ω → δ) : ℝ :=\n  entropyOfMap p (fun ω => (f ω, h ω)) + entropyOfMap p (fun ω => (g ω, h ω))\n    - entropyOfMap p (fun ω => (f ω, g ω, h ω)) - entropyOfMap p h\n\n/-- The Ingleton expression (2) of the edition for a joint mass function of `(a, b, c, d)`:\n`- I(a, b) + I(a, b | c) + I(a, b | d) + I(c, d)`, in nats. -/\nnoncomputable def ingletonValue {A B C D : Type} [Fintype A] [DecidableEq A] [Fintype B]\n    [DecidableEq B] [Fintype C] [DecidableEq C] [Fintype D] [DecidableEq D]\n    (p : A × B × C × D → ℝ) : ℝ :=\n  - mutualInfoOf p (fun ω => ω.1) (fun ω => ω.2.1)\n    + condMutualInfoOf p (fun ω => ω.1) (fun ω => ω.2.1) (fun ω => ω.2.2.1)\n    + condMutualInfoOf p (fun ω => ω.1) (fun ω => ω.2.1) (fun ω => ω.2.2.2)\n    + mutualInfoOf p (fun ω => ω.2.2.1) (fun ω => ω.2.2.2)\n\n/-- `p` is a joint mass function of `(a, b, c, d)` on finite alphabets whose marginal law of\n`(a, b)` is `q`: all masses are nonnegative and summing over `c` and `d` gives `q`. -/\ndef IsExtensionOf {A B C D : Type} [Fintype C] [Fintype D]\n    (q : A × B → ℝ) (p : A × B × C × D → ℝ) : Prop :=\n  (∀ ω, 0 ≤ p ω) ∧ ∀ a b, ∑ c : C, ∑ d : D, p (a, b, c, d) = q (a, b)\n\n/-- Conjecture 4 of the edition: the Ingleton score of the `4`-necklace distribution, that is the\ninfimum of the Ingleton values over all pairs of auxiliary variables `c` and `d` on finite\nalphabets jointly distributed with `(a, b)`, equals `log (4 / 5)` in nats. Finite alphabets are\nrepresented by `Fin m` and `Fin m'`. -/\ndef wishpool_target_prop : Prop :=\n  IsGLB {v : ℝ | ∃ (m m' : ℕ) (p : Fin 4 × Fin 4 × Fin m × Fin m' → ℝ),\n      IsExtensionOf (necklaceLaw 4) p ∧ v = ingletonValue p} (Real.log (4 / 5))\n",
+    "state": "preparing",
+    "target_digest": "d944f13881d7d991fe348d1c8f676b886e0bb79371094042a24ad8a558144dce"
+  },
+  "target_id": "proposition"
+}
