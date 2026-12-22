@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d944f13881d7d991fe348d1c8f676b886e0bb79371094042a24ad8a558144dce",
-      "source": {
-        "revision": "de36da70b97f0cd62aa3a255d11be58b9b6818d5",
-        "path": "README.md",
-        "sha256": "5075f40346bb22d2d43b873faf743edf77144d8da259d25e3511530a1ef3d9be",
-        "authors": [
-          "Laszlo Csirmaz",
-          "Elod P. Csirmaz"
-        ],
-        "locator": "Page 25, Section 8, opening paragraph, third sentence, conjecture that this value is the Ingleton score of the necklace on eight beads, stated as Conjecture 4 on page 28",
-        "prior_credit": "Laszlo Csirmaz and Elod P. Csirmaz pose the conjecture in the selected edition after computations of several thousand CPU hours found no lower Ingleton value. Their auxiliary family of Section 8.1 attains the value, so the open part is the lower bound over all auxiliary variables. The edition declines to conjecture the score of longer necklaces, citing the four-atom conjecture of Randall Dougherty, Christopher Freiling and Kenneth Zeger, which was later refuted, and the erratic behavior of the family at the end of Section 8."
-      },
       "reading": {
         "en": {
           "statement": "Let $(a,b)$ have the $4$-necklace distribution, that is $a,b\\in\\{0,1,2,3\\}$ with $\\Pr(a,b)=\\frac18$ if $b\\equiv a$ or $b\\equiv a+1\\pmod 4$ and $\\Pr(a,b)=0$ otherwise. Then the infimum of $\\square(abcd)=-I(a,b)+I(a,b\\mid c)+I(a,b\\mid d)+I(c,d)$ over all random variables $c$ and $d$ with finitely many values that are jointly distributed with $(a,b)$ equals $\\log\\frac45$.",
@@ -36,7 +23,44 @@
           "title": "八珠项链分布的 Ingleton 得分",
           "value": "证明将精确确定八珠项链分布的 Ingleton 得分，即该版本通篇数值研究的这一对变量，并表明第 8.1 节的辅助变量族对它是最优的。反例，即 Ingleton 值更低的联合分布，将表明大量计算遗漏了更好的辅助变量。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Constant auxiliary coordinates give the logarithm of two, auxiliary coordinates equal to the two primary coordinates give zero, and the family of Section 8.1 reaches the logarithm of four fifths. Every value is at least minus the mutual information of the pair, which is minus the logarithm of two, as noted after formula (2), so the set is bounded below and its greatest lower bound exists.",
+        "correspondence": {
+          "conclusion": "The logarithm of four fifths is the greatest lower bound of the Ingleton values of all these joint laws.",
+          "correspondence": "The set in the target collects the Ingleton values of all joint laws of the necklace pair with auxiliary coordinates ranging over finite types of any sizes. These are the attainable Ingleton values of Section 2.4, since every pair of finite-valued auxiliary variables jointly distributed with the pair has such a joint law, and the Ingleton value depends only on that law. The greatest lower bound of the set is its infimum, so the target says that the Ingleton score equals the logarithm of four fifths. The value is in natural logarithm units, the convention of Section 2; in bits the conjecture reads with the base two logarithm, which is the same statement after scaling.",
+          "definitions": "entropyOfMap gives the Shannon entropy in natural logarithm units of the image of a law under a map, summing negMulLog over the masses of the fibres. mutualInfoOf and condMutualInfoOf express mutual information and conditional mutual information through these entropies, and ingletonValue is the Ingleton expression (2) for the four coordinates of a law on a product of four finite types. necklaceLaw with size four gives mass one eighth to each pair of residues modulo four whose second entry equals the first or its successor. IsExtensionOf says that a law on quadruples is nonnegative and has a given law as its marginal on the first two coordinates.",
+          "hypotheses": "The primary pair has the necklace law on eight beads, and the auxiliary coordinates range over finite types of arbitrary sizes, with joint laws that are nonnegative and have the necklace law as marginal on the first two coordinates.",
+          "reviewer": "site-review-byc6COWD5iTTNB9a5GsKJGuwxvFnXCSqYGVSCeZajME",
+          "scope": "The necklace distribution on eight beads only, as in Conjecture 4; the edition makes no conjecture for longer necklaces.",
+          "source_statement": "Page 25, Section 8, opening paragraph, third sentence, conjecture that this value is the Ingleton score of the necklace on eight beads, stated as Conjecture 4 on page 28: we conjecture that the value log(4/5) obtained below is the Ingleton score of the n = 4 necklace distribution"
+        },
+        "dependencies": "Mathlib with file-scope definitions entropyOfMap, mutualInfoOf, condMutualInfoOf, ingletonValue, necklaceLaw and IsExtensionOf, written out in the target file.",
+        "domains": "The auxiliary coordinates range over finite types of every size, and the joint laws are arbitrary nonnegative real functions whose marginal on the first two coordinates is the necklace law.",
+        "evidence": {
+          "audit_sha256": "8fea27dca6b8675c2b217847df5b7ec4fc75db7d03b4d3d23fdbc3802c152ee6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5040c1e96ece89b7187fbf9e51f970314a5a2db5df01079b6c1aef835483cbc7"
+        },
+        "nonvacuity": "The set of values is nonempty and bounded below, and the target for Section 8.3 shows that the logarithm of four fifths belongs to it, so the conjecture is equivalent to the lower bound by the logarithm of four fifths for every joint law. That bound is strictly stronger than the elementary bound by minus the logarithm of two and is not known to hold.",
+        "preparer": "site-publication-de36da70b97f0cd62aa3a255d11be58b9b6818d5",
+        "reviewer": "site-review-byc6COWD5iTTNB9a5GsKJGuwxvFnXCSqYGVSCeZajME",
+        "source_sha256": "5075f40346bb22d2d43b873faf743edf77144d8da259d25e3511530a1ef3d9be",
+        "target_digest": "d944f13881d7d991fe348d1c8f676b886e0bb79371094042a24ad8a558144dce"
+      },
+      "source": {
+        "authors": [
+          "Laszlo Csirmaz",
+          "Elod P. Csirmaz"
+        ],
+        "locator": "Page 25, Section 8, opening paragraph, third sentence, conjecture that this value is the Ingleton score of the necklace on eight beads, stated as Conjecture 4 on page 28",
+        "path": "README.md",
+        "prior_credit": "Laszlo Csirmaz and Elod P. Csirmaz pose the conjecture in the selected edition after computations of several thousand CPU hours found no lower Ingleton value. Their auxiliary family of Section 8.1 attains the value, so the open part is the lower bound over all auxiliary variables. The edition declines to conjecture the score of longer necklaces, citing the four-atom conjecture of Randall Dougherty, Christopher Freiling and Kenneth Zeger, which was later refuted, and the erratic behavior of the family at the end of Section 8.",
+        "revision": "de36da70b97f0cd62aa3a255d11be58b9b6818d5",
+        "sha256": "5075f40346bb22d2d43b873faf743edf77144d8da259d25e3511530a1ef3d9be"
+      },
+      "state": "ready",
+      "target_digest": "d944f13881d7d991fe348d1c8f676b886e0bb79371094042a24ad8a558144dce"
     }
   }
 }
