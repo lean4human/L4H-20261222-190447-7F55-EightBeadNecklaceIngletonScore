@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-190447-7F55-EightBeadNecklaceIngletonScore",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d944f13881d7d991fe348d1c8f676b886e0bb79371094042a24ad8a558144dce",
+      "source": {
+        "revision": "de36da70b97f0cd62aa3a255d11be58b9b6818d5",
+        "path": "README.md",
+        "sha256": "5075f40346bb22d2d43b873faf743edf77144d8da259d25e3511530a1ef3d9be",
+        "authors": [
+          "Laszlo Csirmaz",
+          "Elod P. Csirmaz"
+        ],
+        "locator": "Page 25, Section 8, opening paragraph, third sentence, conjecture that this value is the Ingleton score of the necklace on eight beads, stated as Conjecture 4 on page 28",
+        "prior_credit": "Laszlo Csirmaz and Elod P. Csirmaz pose the conjecture in the selected edition after computations of several thousand CPU hours found no lower Ingleton value. Their auxiliary family of Section 8.1 attains the value, so the open part is the lower bound over all auxiliary variables. The edition declines to conjecture the score of longer necklaces, citing the four-atom conjecture of Randall Dougherty, Christopher Freiling and Kenneth Zeger, which was later refuted, and the erratic behavior of the family at the end of Section 8."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $(a,b)$ have the $4$-necklace distribution, that is $a,b\\in\\{0,1,2,3\\}$ with $\\Pr(a,b)=\\frac18$ if $b\\equiv a$ or $b\\equiv a+1\\pmod 4$ and $\\Pr(a,b)=0$ otherwise. Then the infimum of $\\square(abcd)=-I(a,b)+I(a,b\\mid c)+I(a,b\\mid d)+I(c,d)$ over all random variables $c$ and $d$ with finitely many values that are jointly distributed with $(a,b)$ equals $\\log\\frac45$.",
+          "title": "Ingleton score of the necklace distribution on eight beads",
+          "value": "A proof would determine exactly the Ingleton score of the necklace on eight beads, the pair studied numerically throughout the edition, and would show that the auxiliary family of Section 8.1 is optimal for it. A counterexample, a joint law with a lower Ingleton value, would show that the extensive computations missed better auxiliary variables."
+        },
+        "zh": {
+          "statement": "设 $(a,b)$ 服从 $4$-项链分布，即 $a,b\\in\\{0,1,2,3\\}$，当 $b\\equiv a$ 或 $b\\equiv a+1\\pmod 4$ 时 $\\Pr(a,b)=\\frac18$，否则 $\\Pr(a,b)=0$。则对所有与 $(a,b)$ 联合分布且只取有限多个值的随机变量 $c$ 与 $d$，$\\square(abcd)=-I(a,b)+I(a,b\\mid c)+I(a,b\\mid d)+I(c,d)$ 的下确界等于 $\\log\\frac45$。",
+          "title": "八珠项链分布的 Ingleton 得分",
+          "value": "证明将精确确定八珠项链分布的 Ingleton 得分，即该版本通篇数值研究的这一对变量，并表明第 8.1 节的辅助变量族对它是最优的。反例，即 Ingleton 值更低的联合分布，将表明大量计算遗漏了更好的辅助变量。"
+        }
+      }
+    }
+  }
 }
